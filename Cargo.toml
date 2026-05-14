@@ -1,0 +1,77 @@
+[package]
+name    = "omnidesk-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "Universal Windows Desktop Automation MCP Server"
+
+[dependencies]
+# === MCP протокол ===
+# NOTE: rmcp 0.1 НЕ має proc-macro #[tool]. Реєстрація через ServerHandler trait.
+# Якщо #[tool] потрібен — перевірити: rmcp = { git = "https://github.com/modelcontextprotocol/rust-sdk", branch = "main" }
+rmcp        = "0.1"
+tokio       = { version = "1", features = ["full"] }
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+
+# === Захват екрану ===
+# DXGI Desktop Duplication — єдиний спосіб захопити OpenGL/DX/Vulkan вікна
+# Внутрішньо: windows-capture використовує IDXGIOutputDuplication через DWM compositor
+windows-capture = "1"
+
+# === Win32 API ===
+windows = { version = "0.58", features = [
+    "Win32_UI_WindowsAndMessaging",   # PostMessage, WM_LBUTTON, WM_CHAR, WM_MOUSEWHEEL
+    "Win32_Graphics_Gdi",             # PrintWindow (fallback для старих застосунків)
+    "Win32_Foundation",               # HWND, RECT, POINT, LPARAM, WPARAM
+    "Win32_System_Com",               # COM IDispatch (SolidWorks API)
+    "Win32_UI_Accessibility",         # IUIAutomation (Windows UI Automation)
+    "Win32_System_Threading",         # GetCurrentProcessId
+    "Win32_UI_HiDpi",                 # GetDpiForWindow (DPI awareness)
+] }
+
+# === UI Automation ===
+uiautomation = "0.3"
+
+# === GPU (AMD Radeon через Vulkan/DX12) ===
+# Варіант Vulkan: нижча латентність на AMD, кращий для compute шейдерів
+# Варіант DX12: fallback якщо Vulkan не доступний
+wgpu     = "22"
+bytemuck = { version = "1", features = ["derive"] }  # zero-copy GPU буфери
+pollster = "0.3"                                      # block_on для async GPU init
+
+# === OCR ===
+# ВАРІАНТ A: leptess — ~0мс overhead, але потребує Tesseract .lib/.dll
+#   Windows: vcpkg install tesseract:x64-windows  або  UB-Mannheim pre-built
+# ВАРІАНТ B: subprocess до tesseract.exe (fallback, +80мс/виклик)
+#   winget install tesseract-ocr.tesseract  — і відразу працює
+# Вибір: config.toml [ocr] backend = "leptess" | "subprocess"
+leptess = "0.14"
+
+# === Visual DOM — lock-free atomic swap ===
+arc-swap    = "1"     # атомарна заміна Arc<VisualDom> без блокування читачів
+parking_lot = "0.12"  # швидший RwLock/Mutex (замість std)
+
+# === Пошук елементів ===
+fuzzy-matcher = "0.3"  # SkimMatcherV2 для search_and_click та wait_for_element
+
+# === PNG encode для SoM карти ===
+image  = "0.25"
+base64 = { version = "0.22", features = ["alloc"] }
+
+# === Bug Memory + Knowledge Map ===
+rusqlite = { version = "0.31", features = ["bundled"] }  # SQLite вбудований (не потрібен external .dll)
+uuid     = { version = "1", features = ["v4"] }
+chrono   = { version = "0.4", features = ["serde"] }
+
+# === Утиліти ===
+anyhow             = "1"
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+config             = "0.14"   # config.toml parsing
+dirs               = "5"      # шляхи до tessdata, profiles
+regex              = "1"      # window_title_pattern matching в AppProfile
+tokio-util         = { version = "0.7", features = ["sync"] }  # CancellationToken для graceful shutdown
+
+[[bin]]
+name = "omnidesk-mcp"
+path = "src/main.rs"

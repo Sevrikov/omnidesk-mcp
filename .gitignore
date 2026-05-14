@@ -1,0 +1,31 @@
+# Rust
+/target/
+Cargo.lock
+
+# Config з локальними шляхами
+config.toml
+
+# Runtime дані (не комітити)
+bugs.db
+knowledge.db
+*.db-shm
+*.db-wal
+
+# App profiles можуть містити локальні шляхи
+# profiles/ — комітити тільки шаблони
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.suo
+
+# Логи
+*.log
+
+# Goals vocab — комітити (словник синонімів для плейбуків)
+!goals_vocab.json

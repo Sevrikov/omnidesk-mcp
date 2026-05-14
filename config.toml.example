@@ -1,0 +1,58 @@
+# omnidesk-mcp configuration
+# Скопіювати як config.toml і налаштувати під своє середовище
+
+[tesseract]
+exe_path  = "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+tessdata  = "C:\\Program Files\\Tesseract-OCR\\tessdata"
+languages = "rus+eng"
+
+[ocr]
+backend                     = "leptess"   # "leptess" | "subprocess"
+min_ocr_conf                = 65.0
+min_ocr_conf_cyrillic_factor = 0.8        # кирилиця дає нижчий conf → знижуємо поріг
+min_chars_high_conf         = 2           # для 2-символьних ("ОК") підвищений поріг
+high_conf_threshold         = 78.0
+
+[gpu]
+preferred_backend = "vulkan"   # "vulkan" | "dx12" | "auto"
+power_preference  = "high"
+preferred_gpu     = "AMD Radeon"   # частина назви; "" = автовибір discrete > integrated
+
+[scanner]
+idle_fps              = 1.0
+active_fps            = 10.0
+motion_threshold_pct  = 0.5   # % пікселів зміни для переходу в active_fps
+
+[merger]
+min_text_chars       = 3
+min_box_w            = 20
+min_box_h            = 10
+min_ocr_conf         = 65.0
+merge_y_delta        = 8
+merge_x_gap          = 25
+merge_y_delta_factor = 0.6    # адаптивний Y-delta = max(merge_y_delta, avg_h * factor)
+
+[som]
+default_scale        = 0.4    # масштаб виводу (768px при 1920px вхід)
+default_max_elements = 80
+border_width_px      = 3
+fill_alpha           = 0.28
+min_element_size_px  = 15     # менші елементи — без overlay, тільки в JSON
+show_ids             = true   # false = тільки кольорові рамки без цифр
+digit_scale          = 2      # 1=5×7px, 2=10×14px, 3=15×21px
+
+[bind]
+default_timeout_secs = 5      # retry якщо GetWindowText порожній при старті застосунку
+
+[uia]
+max_depth   = 4               # глибина рекурсії UIA дерева (Chrome = 15+ без обмежень)
+timeout_ms  = 2000
+
+[python]
+executable = "python"
+
+[profiles_dir]
+path = "profiles"             # відносно виконуваного файлу
+
+[data_dir]
+path = "data"                 # bugs.db, knowledge.db, goals_vocab.json

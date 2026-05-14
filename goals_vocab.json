@@ -1,0 +1,41 @@
+{
+  "_comment": "Словник синонімів для find_playbook. Редагується без перекомпіляції.",
+  "synonyms": [
+    {
+      "canonical": "change_bid",
+      "aliases": ["змінити ставку", "change bid", "ставка", "bid", "ставку", "ставки", "змінити ціну"]
+    },
+    {
+      "canonical": "dismiss_banner",
+      "aliases": ["відхилити плашку", "закрити банер", "dismiss banner", "close popup", "close banner", "закрити повідомлення"]
+    },
+    {
+      "canonical": "add_negative_keyword",
+      "aliases": ["мінус-слово", "negative keyword", "мінус слово", "мінус", "додати мінус", "add negative"]
+    },
+    {
+      "canonical": "save_changes",
+      "aliases": ["зберегти", "save", "зберегти зміни", "save changes", "застосувати", "apply"]
+    },
+    {
+      "canonical": "navigate_to",
+      "aliases": ["перейти", "navigate", "відкрити", "open", "перейти до", "go to"]
+    },
+    {
+      "canonical": "open_document",
+      "aliases": ["відкрити документ", "open document", "open file", "відкрити файл"]
+    },
+    {
+      "canonical": "run_simulation",
+      "aliases": ["запустити симуляцію", "run simulation", "solve", "compute", "порахувати", "розрахувати"]
+    },
+    {
+      "canonical": "export_file",
+      "aliases": ["експортувати", "export", "зберегти як", "save as", "STL", "STEP", "PDF"]
+    },
+    {
+      "canonical": "close_dialog",
+      "aliases": ["закрити діалог", "close dialog", "cancel", "скасувати", "esc", "escape"]
+    }
+  ]
+}
